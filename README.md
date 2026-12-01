@@ -26,14 +26,14 @@
 <td width="50%" valign="top">
 
 ### 🤖 Agents & workflows
-**8** production agents and pipelines
+**11** production agents and pipelines
 Scheduled, guardrailed, tool-using
 
 </td>
 <td width="50%" valign="top">
 
 ### 🌐 Live demos
-**7** pages running on GitHub Pages
+**8** pages on GitHub Pages + **5** live products
 Click any **▶ Live** badge below to try one
 
 </td>
@@ -117,7 +117,61 @@ Live voice agent answering missed calls for two businesses on one line: quotes w
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+### ⚖️ [Payroll & Tax Law Watch](agents/compliance-law-watch/)
+Weekly agent that reads IRS, SSA, EDD, DIR and DOL updates, then patches, tests (Playwright) and deploys a live payroll app itself. Anything ambiguous goes to a review branch instead.
+
+<img src="https://img.shields.io/badge/Claude-scheduled-D97757" /> <img src="https://img.shields.io/badge/Playwright-tests-2EAD33" /> <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" />
+
+</td>
+<td width="50%" valign="top">
+
+### 🎥 [Weekly Shorts Research & Script Agent](agents/youtube-shorts-research-agent/)
+Ranks 10 topics by views × RPM from the YouTube API, writes the top 2 as cited 45-second scripts with long-form outlines, and briefs an image-to-video model shot by shot.
+
+<img src="https://img.shields.io/badge/YouTube-Data_API-FF0000?logo=youtube&logoColor=white" /> <img src="https://img.shields.io/badge/Composio-tools-555" /> <img src="https://img.shields.io/badge/cron-weekly-555" />
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📈 [Market Pattern Research Agents](agents/market-pattern-research/)
+Daily agent simulates an opening-range-breakout rule set on real 5-minute bars and logs results; a Sunday agent backtests, adds COT / Form 4 / 13F positioning and quant papers, and scores patterns only on 20+ observations. Read-only.
+
+<img src="https://img.shields.io/badge/Claude-scheduled-D97757" /> <img src="https://img.shields.io/badge/backtesting-base_rates-1E3A8A" /> <img src="https://img.shields.io/badge/arXiv-q--fin-B31B1B" />
+
+</td>
+<td width="50%" valign="top">
+
+### 🐍 [Python Notary Admin Agents](https://github.com/oxayavongsa/ai-agents)
+Python agents that run daily notary admin: rotation tracking, ad-queue checks and quote estimates.
+
+<img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" /> <img src="https://img.shields.io/badge/cron-daily-555" />
+
+</td>
+</tr>
 </table>
+
+<details>
+<summary><b>🔍 How the law-watch agent ships a fix</b> (click to expand)</summary>
+
+```mermaid
+flowchart LR
+    S[🔎 IRS · SSA · EDD · DIR · DOL] --> T{Affects the app?}
+    T -->|no| Q[Finish quietly]
+    T -->|yes| U{Clear and safe?}
+    U -->|ambiguous| B[Review branch + note]
+    U -->|clear| P[Smallest data patch]
+    P --> X[Playwright math test]
+    X --> D[Deploy + verify 200]
+    D --> N[📱 Change report]
+```
+
+**Guardrails:** official sources only; no deploy without passing tests; never changes amounts customers already filed without a human.
+</details>
 
 <details>
 <summary><b>🔍 How the reconciliation agent works</b> (click to expand)</summary>
@@ -180,6 +234,9 @@ flowchart LR
 | 🔧 | [**AI Mobile Mechanic Quote Tool**](apps/mobile-mechanic-quote/) | Customer quote + mechanic work order from one structured LLM call: VIN decode with check digit, clamped price ranges, repair procedure, editable invoice → PDF | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/apps/mobile-mechanic-quote/) |
 | 📵 | [**Junk Text Triage**](apps/junk-text-triage/) | Private, in-browser SMS-backup analyzer. Ranks junk senders and sorts them into scam, marketing, and OTP. Nothing is uploaded | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/apps/junk-text-triage/) |
 | ⚡ | [**Dev Cheatsheets**](apps/dev-cheatsheets/) | Side-by-side syntax for Python, JavaScript, SQL, Java, C++, and Bash | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/apps/dev-cheatsheets/) |
+| 💸 | [**WipeMyBills**](https://github.com/oxayavongsa/wipe-my-bills-app) | Swipe-to-give app: verified workers list bills, donors pay the biller directly. One Expo/React Native codebase for iOS, Android and web; Postgres row-level security, Claude-assisted review queue, identity checks and Stripe | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://wipemybills.com) |
+| 🦥 | [**Lazy Accounting Core**](https://github.com/oxayavongsa/lazy-accounting-core) | Open Schedule C engine behind lazyaccounting.com: 12 industry charts of accounts, vendor-rule categorizer with an LLM fallback prompt, IRS mileage rates, self-employment tax and the quarterly estimated-tax calendar. Zero dependencies, tested | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://lazyaccounting.com) |
+| 👻 | [**THRESHOLD: Night Shift**](https://github.com/oxayavongsa/threshold-night-shift-showcase) | Mixed-reality horror shooter for Meta Quest 3, playable free in the browser: six nights, seven weapons, three endings, a scanned real house | [![Play](https://img.shields.io/badge/▶_Play-14B8A6?style=flat-square)](https://threshold-night-shift.pages.dev) |
 
 ## 🌐 Websites
 
@@ -195,6 +252,7 @@ flowchart LR
 | | Project | Summary | Read it |
 |:-:|---|---|:-:|
 | 🥽 | [**THRESHOLD: Mixed Reality Game Design Doc**](product-specs/threshold-mr-game/) | Room-adaptive Quest 3 game: MRUK level generation, layered secrets, co-op via spatial anchors, consent-gated AI companions, monetization and gated roadmap | [![Spec](https://img.shields.io/badge/▶_Open_spec-B4541F?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/product-specs/threshold-mr-game/) |
+| 💞 | [**Vett: Verified Dating App Spec**](product-specs/vett-dating-app/) | Verified-member dating app: FCRA-safe trust badges, a three-layer compatibility engine, a multimodal AI Scam Shield with an eval plan, couples features and a FastAPI + pgvector architecture | [![Spec](https://img.shields.io/badge/▶_Open_spec-B4541F?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/product-specs/vett-dating-app/) |
 | 🧾 | [**AI Receipt & Mileage App: PRD**](product-specs/expense-mileage-app/) | Pricing tiers, 7 industry templates, a dimension-based data model, AI OCR and categorization, phased build plan | [![Spec](https://img.shields.io/badge/▶_Open_spec-B4541F?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/product-specs/expense-mileage-app/) |
 
 ## 🐍 More code

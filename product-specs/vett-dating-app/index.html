@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vett — Product Spec</title>
+<meta name="description" content="Product spec for Vett, a verified dating app for working adults with research-based compatibility matching and a multimodal AI scam shield.">
+<style>
+  :root{
+    --bg:#faf8f5;
+    --surface:#ffffff;
+    --ink:#1c1a17;
+    --ink-soft:#57514a;
+    --line:#e3ddd4;
+    --accent:#b4541f;
+    --accent-soft:#f5e7dd;
+    --ok:#2f6b3f;
+    --warn:#8a6d1f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14130f;
+      --surface:#1d1b17;
+      --ink:#f2ede5;
+      --ink-soft:#b3aa9d;
+      --line:#332f28;
+      --accent:#e08a4f;
+      --accent-soft:#2a211a;
+      --ok:#7dbb8c;
+      --warn:#d7b45c;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14130f;
+    --surface:#1d1b17;
+    --ink:#f2ede5;
+    --ink-soft:#b3aa9d;
+    --line:#332f28;
+    --accent:#e08a4f;
+    --accent-soft:#2a211a;
+    --ok:#7dbb8c;
+    --warn:#d7b45c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    line-height:1.6;
+    font-size:17px;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:40px 20px 80px}
+  header{border-bottom:2px solid var(--accent);padding-bottom:20px;margin-bottom:8px}
+  .kicker{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 8px;font-weight:600;
+  }
+  h1{font-size:2rem;line-height:1.15;margin:0 0 10px}
+  .sub{color:var(--ink-soft);margin:0;font-size:1.02rem}
+  h2{
+    font-size:1.3rem;margin:44px 0 12px;padding-top:18px;
+    border-top:1px solid var(--line);
+  }
+  h3{font-size:1.02rem;margin:24px 0 6px;
+     font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  p{margin:0 0 14px}
+  ul{margin:0 0 14px;padding-left:20px}
+  li{margin-bottom:6px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:10px;padding:18px 20px;margin:0 0 16px;
+  }
+  .tiers{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:680px){.tiers{grid-template-columns:repeat(3,1fr)}}
+  .tier{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .tier.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .price{font-size:1.7rem;font-weight:700;margin:2px 0 2px}
+  .price small{font-size:.8rem;font-weight:400;color:var(--ink-soft)}
+  .tier h3{margin-top:0;color:var(--accent)}
+  .tier ul{font-size:.93rem;padding-left:18px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px;
+        font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--accent-soft);font-weight:600}
+  code{
+    background:var(--accent-soft);padding:1px 5px;border-radius:4px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;
+  }
+  pre{
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;
+    padding:14px;overflow-x:auto;font-size:.84rem;line-height:1.5;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .flag{
+    border-left:3px solid var(--warn);background:var(--surface);
+    padding:12px 16px;margin:0 0 16px;border-radius:0 8px 8px 0;
+  }
+  .flag strong{color:var(--warn)}
+  .win{border-left-color:var(--ok)}
+  .win strong{color:var(--ok)}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);
+         color:var(--ink-soft);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">Product spec · Consumer AI · Trust &amp; safety</p>
+<h1>Vett: the verified dating app for working adults</h1>
+<p class="sub">Verified people. Real compatibility. Love that lasts. Every member verifies themselves before matching, compatibility is scored on what research says predicts lasting relationships, and the app keeps helping couples after the match.</p>
+</header>
+<h2>Positioning</h2>
+<div class="scroll"><table><thead><tr><th>App</th><th>What it does</th><th>Where Vett is different</th></tr></thead><tbody><tr><td>Tinder / Hinge</td><td>Swipe on photos and prompts</td><td>Everyone is verified; matching uses dealbreakers, personality and money values</td></tr><tr><td>The League</td><td>Vetted elite professionals, waitlists, premium pricing</td><td>For everyday working adults (nurses, trades, teachers, office staff), fast approval, affordable</td></tr><tr><td>Garbo</td><td>Pay-per-search background check on someone else</td><td>Members verify themselves and earn badges; no one looks anyone up</td></tr><tr><td>Tea</td><td>Anonymous posts and background search</td><td>No gossip, no stored ID photos, no doxxing; safety built in, not bolted on</td></tr></tbody></table></div>
+<div class="card"><p><b>Three promises.</b> <b>Real:</b> every profile is ID-verified, with job and optional finances verified. <b>Right for you:</b> dealbreakers, personality and money values decide who you see. <b>Built to last:</b> an AI scam shield while dating; a relationship coach and premarital course once you're a couple.</p></div>
+<h2>Market need</h2>
+<ul>
+<li><b>Scams are rising.</b> The FTC logged 55,604 romance-scam complaints in the first nine months of 2025, up 22%, with losses over $1.16 billion (Global Dating Insights).</li>
+<li><b>Safety apps lost trust.</b> Tea's breaches exposed about 72,000 ID images, led to class actions, and Apple removed Tea and TeaOnHer in October 2025 for moderation and privacy violations.</li>
+<li><b>Verified apps exclude most workers.</b> Premium "vetted" apps target consulting, finance and tech with waitlists and high fees.</li>
+<li><b>Money breaks marriages.</b> Financial disagreements were the strongest disagreement type predicting divorce across 4,574 couples (Dew et al.). No dating app screens for money values.</li>
+</ul>
+<h2>Legal guardrails</h2>
+<p>One rule keeps Vett clear of the problems that sank Tea and people-search sites: <b>Vett only shows data a member chose to verify about themselves.</b></p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Why</th></tr></thead><tbody><tr><td>Never pull anyone’s credit or records without their own written consent</td><td>FCRA: dating is not a permissible purpose; a report can be furnished on the consumer’s own written instructions (15 U.S.C. 1681b)</td></tr><tr><td>No address, phone, email or social lookup on other people</td><td>Avoids becoming a California data broker with DROP deletion obligations</td></tr><tr><td>Show bands and badges, never raw scores, salaries or record details</td><td>Less harm if leaked; less to defend</td></tr><tr><td>Never store ID photos after verification</td><td>Tea’s breach exposed stored IDs; use a verify-and-discard vendor</td></tr><tr><td>Never price by age</td><td>California Unruh Act (Candelore v. Tinder, 2018)</td></tr><tr><td>Personality test from public-domain items</td><td>Commercial type systems are trademarked or licensed</td></tr></tbody></table></div>
+<h2>Trust badges &amp; verification</h2>
+<div class="scroll"><table><thead><tr><th>Badge</th><th>Required?</th><th>How it’s verified</th><th>What others see</th></tr></thead><tbody><tr><td>Real Person</td><td>Yes</td><td>Government ID + live selfie match; ID image discarded</td><td>Checkmark</td></tr><tr><td>Working</td><td>Yes</td><td>Work-email code, LinkedIn connect, or recent paystub</td><td>Job title + industry</td></tr><tr><td>Income Range</td><td>Optional</td><td>Bank-linked income verification or paystub</td><td>A band, e.g. $50k–$75k</td></tr><tr><td>Safety Check</td><td>Yes (in membership)</td><td>Member runs a consented check on themselves</td><td>“Clear” badge, renewed yearly</td></tr><tr><td>Financially Ready</td><td>Optional</td><td>Member’s own credit report on written instruction; property records</td><td>Credit band, “No bankruptcy in 7 yrs”, “Homeowner”</td></tr><tr><td>Socials Linked</td><td>Optional</td><td>OAuth connect</td><td>Linked icons; follower counts hidden</td></tr></tbody></table></div>
+<p>A quick selfie every 90 days blocks account takeovers. A signed Safety Pledge, bans tied to verified identity and device, one-tap reporting with 24-hour human review, and evidence preservation for valid legal requests make every member accountable.</p>
+<h2>Compatibility engine</h2>
+<ol>
+<li><b>Dealbreaker gate (hard filter):</b> about 10 must-agree questions (kids, faith, location, marriage goal, substances, pets). Mismatches never see each other.</li>
+<li><b>Readiness profile:</b> HEXACO personality from public-domain IPIP items (Honesty-Humility weighted most), a short attachment-style quiz, money values (save vs. spend, joint vs. separate accounts, debt, family support), life goals and love languages.</li>
+<li><b>Alignment score:</b> v1 is a transparent weighted formula; every match card shows "why you match" and "talk about this". v2 retrains the weights on Vett's own outcomes (exclusive, still together, engaged), a data moat competitors can't copy.</li>
+</ol>
+<p>Personality similarity alone predicts little (meta-analytic effects are small and inconsistent), so it is one input, never the score.</p>
+<h2>AI Scam Shield (build first)</h2>
+<div class="card">
+<p>Ships first as a free standalone web tool, then runs inside the app. Fastest to build, no records-law risk, and a full multimodal AI showcase.</p>
+<ul>
+<li><b>Inputs:</b> chat text or screenshots (OCR) from any app; profile photos (reverse image search, AI-face detection, stolen-photo match); voice notes (speech-to-text, synthetic-voice flags); links and phone numbers (scam lists, new domains).</li>
+<li><b>Flags:</b> money, gift-card or crypto asks; fast moves to Telegram/WhatsApp; love-bombing pace; avoiding video calls; copy-paste scripts matched to a known-script library.</li>
+<li><b>Output:</b> Low / Caution / High risk, the exact red-flag lines highlighted, and plain-English next steps with an FTC report link.</li>
+<li><b>ML:</b> LLM classifier with a scam rubric plus a fine-tuned small text model for speed; vision model for photos; evaluated on labeled conversations for precision, recall and false-alarm rate. Opt-in; message content isn't kept after scoring.</li>
+</ul>
+</div>
+<h2>Lasting-love features</h2>
+<ul>
+<li><b>AI Relationship Coach</b> (opt-in, both partners): weekly 2-minute check-ins, tone reading for Gottman's four warning signs with an in-the-moment repair line, "turn toward" nudges, monthly money dates.</li>
+<li><b>"Ready for Forever" premarital course:</b> about 8 hours of short lessons unlocked when a couple goes exclusive; premarital education is linked to a 31% lower chance of divorce.</li>
+<li><b>Couples mode:</b> shared goals, calendar, savings goal and reminders, so revenue continues after the match.</li>
+</ul>
+<h2>Monetization (proposals to test)</h2>
+<div class="scroll"><table><thead><tr><th>Tier / product</th><th>Proposed price</th><th>Includes</th></tr></thead><tbody><tr><td>Free</td><td>$0</td><td>ID verification, dealbreakers, personality profile, 3 matches/day, Scam Shield</td></tr><tr><td>Vett Plus</td><td>$19.99/mo</td><td>5 matches/day, see who liked you, badge filters, smart icebreakers</td></tr><tr><td>Vett Premium</td><td>$39.99/mo</td><td>Plus, priority matching, Date Safe extras, monthly coach session</td></tr><tr><td>Badge checks</td><td>$4.99–$14.99 each</td><td>Safety Check and Financially Ready</td></tr><tr><td>Couples mode</td><td>$9.99/mo per couple</td><td>Coach, money dates, shared goals</td></tr><tr><td>Premarital course</td><td>$99 one-time</td><td>Counselor sessions extra</td></tr><tr><td>Scam Shield API (B2B)</td><td>Per-scan or monthly</td><td>Licensed to dating, social and marketplace apps</td></tr></tbody></table></div>
+<h2>Tech architecture</h2>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead><tbody><tr><td>Mobile</td><td>React Native (Expo)</td><td>One codebase for iOS and Android</td></tr><tr><td>Web</td><td>Next.js + TypeScript</td><td>Landing page, free Scam Shield, SEO</td></tr><tr><td>Backend</td><td>Python FastAPI</td><td>Same language as the ML</td></tr><tr><td>Database</td><td>PostgreSQL + pgvector</td><td>Profiles, scores and matching embeddings</td></tr><tr><td>ML</td><td>PyTorch, Hugging Face, LLM API, Whisper</td><td>Text, image and voice models</td></tr><tr><td>Payments</td><td>Stripe</td><td>Subscriptions and one-time badge fees</td></tr><tr><td>Security</td><td>Encryption in transit and at rest, no stored ID images, audit logs, pen test</td><td>Avoids the failures that sank competitors</td></tr></tbody></table></div>
+<h2>Roadmap &amp; open decisions</h2>
+<p>Five gated phases: the free Scam Shield earns attention and labeled data first; each later phase (verified profiles, compatibility matching, couples mode, B2B API) adds a revenue line. Open decisions: minimum age, the definition of "working", final name and domain, launch city, verification vendors, and privacy-attorney review of badges, filters and terms.</p>
+<p style="margin-top:40px;color:var(--ink-soft);font-size:.9rem">Spec by Outhai (Thai) Xayavongsa · November 2026 · <a href="https://oxayavongsa.github.io/ai-automation-portfolio/" style="color:var(--accent)">Back to portfolio</a></p>
+</div>
+</body>
+</html>
