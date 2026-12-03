@@ -46,8 +46,8 @@ flowchart TD
 ## 🧪 Try it in 30 seconds
 
 ```bash
-git clone https://github.com/oxayavongsa/ai-agents.git
-cd ai-agents
+git clone https://github.com/oxayavongsa/ai-automation-portfolio.git
+cd ai-automation-portfolio/agents/python-admin-agents
 cp data/rotation_sample.txt rotation.txt
 python3 morning_check.py
 ```

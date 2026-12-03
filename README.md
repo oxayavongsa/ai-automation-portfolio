@@ -5,7 +5,7 @@
 **Outhai (Thai) Xayavongsa** · Applied AI · Agentic Automation · Compliance & Document Intelligence
 
 <a href="https://oxayavongsa.github.io/ai-automation-portfolio/"><img src="https://img.shields.io/badge/▶_Live_Portfolio-14B8A6?style=for-the-badge" alt="Live portfolio" /></a>
-<a href="https://github.com/oxayavongsa/ai-agents"><img src="https://img.shields.io/badge/Python_Agents_Repo-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="ai-agents repo" /></a>
+<a href="agents/python-admin-agents/"><img src="https://img.shields.io/badge/Python_Agents-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python admin agents" /></a>
 <a href="https://www.linkedin.com/in/oxayavongsa"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 
 <img src="https://img.shields.io/badge/MS-Applied_AI_(USD)-6D28D9" alt="MS Applied AI" />
@@ -146,7 +146,7 @@ Daily agent simulates an opening-range-breakout rule set on real 5-minute bars a
 </td>
 <td width="50%" valign="top">
 
-### 🐍 [Python Notary Admin Agents](https://github.com/oxayavongsa/ai-agents)
+### 🐍 [Python Notary Admin Agents](agents/python-admin-agents/)
 Python agents that run daily notary admin: rotation tracking, ad-queue checks and quote estimates.
 
 <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" /> <img src="https://img.shields.io/badge/cron-daily-555" />
@@ -257,7 +257,7 @@ flowchart LR
 
 ## 🐍 More code
 
-Python agents that run my notary admin every morning (rotation tracking, ad-queue checks, quote estimates) live in **[ai-agents](https://github.com/oxayavongsa/ai-agents)**.
+Python agents that run my notary admin every morning (rotation tracking, ad-queue checks, quote estimates) live in **[agents/python-admin-agents](agents/python-admin-agents/)**.
 
 ---
 
