@@ -26,7 +26,7 @@
 <td width="50%" valign="top">
 
 ### 🤖 Agents & workflows
-**12** production agents and pipelines
+**13** production agents and pipelines
 Scheduled, guardrailed, tool-using
 
 </td>
@@ -154,6 +154,13 @@ Python agents that run daily notary admin: rotation tracking, ad-queue checks an
 </td>
 </tr>
 </table>
+
+### 🌸 [Flower Team — Multi-Agent Content Studio](agents/flower-team-content-studio/)
+An orchestrator and 11 named Claude sub-agents research, write and QA a 100-episode cinematic Python-for-AI course (**Code Room 407**). Each episode is one JSON contract (timed script, lip-sync shot list, thumbnail, description, study guide, flashcards), with every code sample verified on Python 3.14. The team also has rigged 3D bodies for the Ox HQ office.
+
+<img src="https://img.shields.io/badge/Claude-multi--agent-D97757" /> <img src="https://img.shields.io/badge/Python-3.14_verified-3776AB?logo=python&logoColor=white" /> <img src="https://img.shields.io/badge/ElevenLabs-lip--sync-FFD166" /> <img src="https://img.shields.io/badge/Meshy-3D-7C3AED" />
+
+<a href="agents/flower-team-content-studio/"><img src="agents/flower-team-content-studio/series-map.png" width="100%" alt="Code Room 407 series map" /></a>
 
 ### 🏢 [Ox HQ — 3D AI Workforce Office](agents/ox-hq-ai-workforce/)
 18 animated 3D characters (12 agents + a 6-person YouTube team) in a live Three.js office. Each has a role, a status light and its own voice agent; agents hand work to each other and the owner approves anything that goes live.
