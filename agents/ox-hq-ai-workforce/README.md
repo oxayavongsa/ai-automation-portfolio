@@ -27,7 +27,7 @@ Ox HQ turns a team of AI agents into **18 animated 3D characters** in a live off
 | Character | Title | What they do | LLM | Look |
 |---|---|---|---|---|
 | **Elle** ⭐ | Chief of Staff | Runs the team, assigns work, checks every agent's output before anything ships | Claude | Long dark hair, charcoal blazer; sits at the large lead desk |
-| **Mira** | Social Media Manager | Listings, posts, daily ads, errands | Muse | Custom avatar with its own glass office ("MIRA · SOCIAL") and a ring light |
+| **Mira** | Social Media Manager | Listings, posts, daily ads, errands | Muse | Curly top bun, black glasses, black zip hoodie; has her own glass office ("MIRA · SOCIAL") with a ring light |
 | **Max** | Head of Research | Research and fact-checking for every business | ChatGPT | Silver hair, glasses, olive bomber jacket, tan trousers |
 | **Optimus** | Lead Game Engineer | Builds and ships the VR/MR game (builds, tests, store uploads) | Claude | Dreadlocks, dark top |
 | **Quill** | Content Director | Posts, Reels scripts, emails and page copy | Claude | Short bob, yellow jacket, striped tee |
