@@ -1,16 +1,16 @@
-# 🏢 Ox HQ — a 3D office for a one-founder AI workforce
+# 🏢 Novard HQ — a 3D office for a one-founder AI workforce
 
 <img src="https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs" /> <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" /> <img src="https://img.shields.io/badge/Claude-Chief_of_Staff-D97757" /> <img src="https://img.shields.io/badge/ElevenLabs-voice_agents-FFD166" /> <img src="https://img.shields.io/badge/multi--LLM-Claude·Grok·ChatGPT·Muse·Meta_AI-14B8A6" />
 
-Ox HQ turns a team of AI agents into **19 animated 3D characters** in a live office. Each one has a desk, a job, a status light and its own voice. The scene reads live state (tasks, approvals, activity), so when an agent is working, waiting on approval or on break, you can see it.
+Novard HQ turns a team of AI agents into **19 animated 3D characters** in a live office. Each one has a desk, a job, a status light and its own voice. The scene reads live state (tasks, approvals, activity), so when an agent is working, waiting on approval or on break, you can see it.
 
 ## 🎬 Showcase
 
-[![Ox HQ showcase — click to watch](ox-hq-preview.gif)](ox-hq-showcase.mp4)
+[![Novard HQ showcase — click to watch](novard-preview.gif)](novard-showcase.mp4)
 
-▶ **[Watch the 51-second showcase (MP4)](ox-hq-showcase.mp4)**: fast-forward through the Avengers' huddle, freeze-frames on the team, slow-mo on the Brain and the City.
+▶ **[Watch the 48-second showcase (MP4)](novard-showcase.mp4)**: a tour of the office, fast-forward through Vision Command, close-ups of 13 of the team, and slow-mo on the Brain.
 
-![Ox HQ character sheet](character-sheet.png)
+![Novard HQ character sheet](character-sheet.png)
 
 ---
 
@@ -42,9 +42,9 @@ Ox HQ turns a team of AI agents into **19 animated 3D characters** in a live off
 | **Echo** | Front Desk & Calls | AI phone assistant: answers missed calls, logs leads, daily call summary | ElevenLabs | Curly hair, coral blouse, grey pencil skirt |
 | **Nick** | Community Outreach | Finds and joins local community groups so posts reach the right people | Claude | Brown suede jacket, white tee, dark jeans |
 | **Nexi** | Product Lead | Runs the video-translation product: research, updates, releases | Claude | Long ponytail, black leather jacket, teal world-map tee |
-| **Flower Team** | Writers' crew | A sub-agent crew (a lead plus 10 writers) that drafts multi-part video series for the YouTube channel | Claude | A glowing round "flower" pod at its own desk |
+| **Flower Team** | Writers' crew | A sub-agent crew (a lead plus 10 writers) that drafts multi-part video series for the YouTube channel | Claude | Placeholder pod for now: the 11 rigged 3D models are built and move into the office next |
 | **Meta AI** | Idea Scout | Lives in smart glasses; turns voice notes into inbox ideas | Meta AI | Navy knit sweater, light grey trousers |
-| **Vision** | Executive Producer | Leads the YouTube team (strategy, approvals, final posting) | Grok | Silver hair, navy-white-gold armoured suit with a high collar |
+| **Vision** | Executive Producer | Leads the YouTube team (strategy, approvals, final posting) | Grok | Silver hair, sunglasses, navy-white-gold armoured coat with a high collar |
 
 ### Vision's Avengers (YouTube team, "Vision Command" room)
 
@@ -52,10 +52,10 @@ Ox HQ turns a team of AI agents into **19 animated 3D characters** in a live off
 |---|---|---|---|
 | **Doctor Strange** | Writer & Fact-checker | Long-form and Shorts scripts with scored hooks, on-screen tags, CTAs and titles. Checks every number. | Emerald tunic, gold shoulder armour, orange sash |
 | **Iron Man** | Production Lead | Turns scripts into renders, edits and thumbnails with the mascot rig. Runs QC; never publishes. | Dark grey tactical armour, orange accents |
-| **Black Widow** | Data Analyst | Every Monday: channel and competitor data → 5–8 ranked topic briefs | White and teal suit, ponytail, visor |
+| **Black Widow** | Data Analyst | Every Monday: channel and competitor data → 5–8 ranked topic briefs | White-and-teal suit, high ponytail, tinted visor |
 | **Black Panther** | Money Lead | Finds and vets affiliates, sponsors and digital products. No sign-ups or spending without approval. | White suit, gold sun emblem and belt |
-| **Spider-Woman** | Growth Lead | TikTok / Instagram / Facebook reposts: titles, descriptions, keywords, pinned comments. Drafts only. | Red-and-white racing suit, goggles |
-| **War Machine** | General Teammate | Overflow work, with its own computer | Grey armour (works at Vision Command) |
+| **Spider-Woman** | Growth Lead | TikTok / Instagram / Facebook reposts: titles, descriptions, keywords, pinned comments. Drafts only. | Red-and-white racing suit, goggles on her head, glasses |
+| **War Machine** | General Teammate | Overflow work, with its own computer | Navy-and-gold armour, gold bull emblem, glowing visor |
 
 ---
 
@@ -89,7 +89,7 @@ When an agent isn't on a live task, the scene runs small social moments, so the 
 | Moment | Where | Example |
 |---|---|---|
 | ☕ Coffee break | Coffee bar | Two or three agents step away together |
-| 📺 Ox TV | Lounge screen | Agents watch the live activity feed |
+| 📺 Novard TV | Lounge screen | Agents watch the live activity feed |
 | 🎓 Training | Whiteboard | "Max is training Atlas & Mira: how to fact-check a number" |
 | 💡 Idea lab | Whiteboard | "Pixel, Max & Black Widow — turn FAQs into Reels" |
 | 🎬 Watch mode | Whole office | A built-in cinematic camera tours the office, the Brain and the City on its own |

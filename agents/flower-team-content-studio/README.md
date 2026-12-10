@@ -34,7 +34,7 @@
 | **Lily · Iris · Daisy · Violet · Jasmine** | Writers: Basics · Control Flow · Data Structures · Functions · OOP |
 | **Orchid · Lotus · Poppy · Dahlia · Magnolia** | Writers: Errors & Files · Modules · Standard Library · Advanced · AI Stack |
 
-The characters were designed as image sheets, then built as rigged, animated 3D models (Meshy image-to-3D, then a rig, then idle, walk, talk, wave and sit clips) so they can live in the [Ox HQ](../ox-hq-ai-workforce/) 3D office.
+The characters were designed as image sheets, then built as rigged, animated 3D models (Meshy image-to-3D, then a rig, then idle, walk, talk, wave and sit clips) so they can live in the [Novard HQ](../novard-hq-ai-workforce/) 3D office.
 
 ---
 
