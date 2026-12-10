@@ -23,6 +23,10 @@
 
 ![Flower Team](flower-team-lineup.jpg)
 
+**Built in 3D:** each design became a textured, rigged and animated model (idle · walk · talk · wave · sit), plus a high-detail print-ready version.
+
+![Flower Team in 3D](flower-team-3d.jpg)
+
 | Agent | Role |
 |---|---|
 | **Elle** ⭐ | Orchestrator: writes the bible, assigns series, runs paid video production, delivers |
