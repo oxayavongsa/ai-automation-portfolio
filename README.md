@@ -26,7 +26,7 @@
 <td width="50%" valign="top">
 
 ### 🤖 Agents & workflows
-**11** production agents and pipelines
+**12** production agents and pipelines
 Scheduled, guardrailed, tool-using
 
 </td>
@@ -154,6 +154,13 @@ Python agents that run daily notary admin: rotation tracking, ad-queue checks an
 </td>
 </tr>
 </table>
+
+### 🏢 [Ox HQ — 3D AI Workforce Office](agents/ox-hq-ai-workforce/)
+18 animated 3D characters (12 agents + a 6-person YouTube team) in a live Three.js office. Each has a role, a status light and its own voice agent; agents hand work to each other and the owner approves anything that goes live.
+
+<img src="https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs" /> <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" /> <img src="https://img.shields.io/badge/multi--LLM-orchestration-14B8A6" />
+
+<a href="agents/ox-hq-ai-workforce/"><img src="agents/ox-hq-ai-workforce/character-sheet.png" width="100%" alt="Ox HQ characters" /></a>
 
 <details>
 <summary><b>🔍 How the law-watch agent ships a fix</b> (click to expand)</summary>
