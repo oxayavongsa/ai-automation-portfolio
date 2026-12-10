@@ -163,11 +163,11 @@ An orchestrator and 11 named Claude sub-agents research, write and QA a 100-epis
 <a href="agents/flower-team-content-studio/"><img src="agents/flower-team-content-studio/series-map.png" width="100%" alt="Code Room 407 series map" /></a>
 
 ### 🏢 [Ox HQ — 3D AI Workforce Office](agents/ox-hq-ai-workforce/)
-18 animated 3D characters (12 agents + a 6-person YouTube team) in a live Three.js office. Each has a role, a status light and its own voice agent; agents hand work to each other and the owner approves anything that goes live.
+19 animated 3D characters (13 agents + a 6-person YouTube team) — now with a cinematic showcase video in a live Three.js office. Each has a role, a status light and its own voice agent; agents hand work to each other and the owner approves anything that goes live.
 
 <img src="https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs" /> <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" /> <img src="https://img.shields.io/badge/multi--LLM-orchestration-14B8A6" />
 
-<a href="agents/ox-hq-ai-workforce/"><img src="agents/ox-hq-ai-workforce/character-sheet.png" width="100%" alt="Ox HQ characters" /></a>
+<a href="agents/ox-hq-ai-workforce/ox-hq-showcase.mp4"><img src="agents/ox-hq-ai-workforce/ox-hq-preview.gif" width="100%" alt="Ox HQ showcase" /></a>
 
 <details>
 <summary><b>🔍 How the law-watch agent ships a fix</b> (click to expand)</summary>

@@ -2,7 +2,13 @@
 
 <img src="https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs" /> <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" /> <img src="https://img.shields.io/badge/Claude-Chief_of_Staff-D97757" /> <img src="https://img.shields.io/badge/ElevenLabs-voice_agents-FFD166" /> <img src="https://img.shields.io/badge/multi--LLM-Claude·Grok·ChatGPT·Muse·Meta_AI-14B8A6" />
 
-Ox HQ turns a team of AI agents into **18 animated 3D characters** in a live office. Each one has a desk, a job, a status light and its own voice. The scene reads live state (tasks, approvals, activity), so when an agent is working, waiting on approval or on break, you can see it.
+Ox HQ turns a team of AI agents into **19 animated 3D characters** in a live office. Each one has a desk, a job, a status light and its own voice. The scene reads live state (tasks, approvals, activity), so when an agent is working, waiting on approval or on break, you can see it.
+
+## 🎬 Showcase
+
+[![Ox HQ showcase — click to watch](ox-hq-preview.gif)](ox-hq-showcase.mp4)
+
+▶ **[Watch the 51-second showcase (MP4)](ox-hq-showcase.mp4)**: fast-forward through the Avengers' huddle, freeze-frames on the team, slow-mo on the Brain and the City.
 
 ![Ox HQ character sheet](character-sheet.png)
 
@@ -22,20 +28,21 @@ Ox HQ turns a team of AI agents into **18 animated 3D characters** in a live off
 
 ## 👥 The cast
 
-### Team-Elle (12 agents, one office floor)
+### Team-Elle (13 agents, one office floor)
 
 | Character | Title | What they do | LLM | Look |
 |---|---|---|---|---|
 | **Elle** ⭐ | Chief of Staff | Runs the team, assigns work, checks every agent's output before anything ships | Claude | Long dark hair, charcoal blazer; sits at the large lead desk |
 | **Mira** | Social Media Manager | Listings, posts, daily ads, errands | Muse | Curly top bun, black glasses, black zip hoodie; has her own glass office ("MIRA · SOCIAL") with a ring light |
-| **Max** | Head of Research | Research and fact-checking for every business | ChatGPT | Silver hair, glasses, olive bomber jacket, tan trousers |
-| **Optimus** | Lead Game Engineer | Builds and ships the VR/MR game (builds, tests, store uploads) | Claude | Dreadlocks, dark top |
+| **Max** | Head of Research | Research and fact-checking for every business | ChatGPT | Silver hair and beard, glasses, forest-green jacket, tan chinos |
+| **Optimus** | Lead Game Engineer | Builds and ships the VR/MR game (builds, tests, store uploads) | Claude | Twists, black hoodie with orange stripes |
 | **Quill** | Content Director | Posts, Reels scripts, emails and page copy | Claude | Short bob, yellow jacket, striped tee |
 | **Pixel** | Analytics Lead | Tracks what posted where and how it performed (weekly) | Claude | White cap, teal jacket, white tee, black cargos |
 | **Atlas** | Records Manager | Keeps cloud files clean and filed in the right business folder (weekly) | Claude | White hair, brown vest, white shirt |
 | **Echo** | Front Desk & Calls | AI phone assistant: answers missed calls, logs leads, daily call summary | ElevenLabs | Curly hair, coral blouse, grey pencil skirt |
 | **Nick** | Community Outreach | Finds and joins local community groups so posts reach the right people | Claude | Brown suede jacket, white tee, dark jeans |
 | **Nexi** | Product Lead | Runs the video-translation product: research, updates, releases | Claude | Long ponytail, black leather jacket, teal world-map tee |
+| **Flower Team** | Writers' crew | A sub-agent crew (a lead plus 10 writers) that drafts multi-part video series for the YouTube channel | Claude | A glowing round "flower" pod at its own desk |
 | **Meta AI** | Idea Scout | Lives in smart glasses; turns voice notes into inbox ideas | Meta AI | Navy knit sweater, light grey trousers |
 | **Vision** | Executive Producer | Leads the YouTube team (strategy, approvals, final posting) | Grok | Silver hair, navy-white-gold armoured suit with a high collar |
 
@@ -85,6 +92,7 @@ When an agent isn't on a live task, the scene runs small social moments, so the 
 | 📺 Ox TV | Lounge screen | Agents watch the live activity feed |
 | 🎓 Training | Whiteboard | "Max is training Atlas & Mira: how to fact-check a number" |
 | 💡 Idea lab | Whiteboard | "Pixel, Max & Black Widow — turn FAQs into Reels" |
+| 🎬 Watch mode | Whole office | A built-in cinematic camera tours the office, the Brain and the City on its own |
 | ⚔️ Debate | Lounge | "Email or Instagram for leads?" — each side argues, then "Okay, fair point" |
 | 💃 Fun zone | Dance floor | Short dance break with speech bubbles |
 | 🛡️ Huddle | Vision Command | The Avengers gather around Vision |
