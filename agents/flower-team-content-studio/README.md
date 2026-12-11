@@ -2,7 +2,7 @@
 
 <img src="https://img.shields.io/badge/Claude-orchestrator_+_11_sub--agents-D97757" /> <img src="https://img.shields.io/badge/Python-3.14_verified-3776AB?logo=python&logoColor=white" /> <img src="https://img.shields.io/badge/ElevenLabs-Veo_lip--sync_pipeline-FFD166" /> <img src="https://img.shields.io/badge/Meshy-3D_characters-7C3AED" /> <img src="https://img.shields.io/badge/output-100_episodes-14B8A6" />
 
-**Code Room 407** is a YouTube teaching series for the NovardAI channel: 10 series × 10 episodes that take a total beginner from `print()` to training a neural network and running a Hugging Face model. The **Flower Team** writes it: a crew of 11 Claude sub-agents, each named after a flower, run by a Chief-of-Staff orchestrator (Elle). Every episode is researched from real books, has its code verified on Python 3.14, and ships with a script, timing, a thumbnail, a description, a study guide and flashcards.
+**Novi's Python for AI** is a YouTube teaching series for the NovardAI channel: 10 series × 10 episodes that take a total beginner from `print()` to training a neural network and running a Hugging Face model. The **Flower Team** writes it: a crew of 11 Claude sub-agents, each named after a flower, run by a Chief-of-Staff orchestrator (Elle). Every episode is researched from real books, has its code verified on Python 3.14, and ships with a script, timing, a thumbnail, a description, a study guide and flashcards.
 
 ![Series map](series-map.png)
 
@@ -10,10 +10,10 @@
 
 ## 🎬 The show
 
-![Room 407](room-407.jpg)
+![The classroom](classroom.jpg)
 
 - **Hosts:** Novi (navy TV-head robot, the teacher) leads. Spark (coral hood, golden ponytail) joins for back-and-forth, and they turn to each other when they talk. Every speaking shot is lip-synced.
-- **Set:** Room 407, an adult evening community-college classroom with a whiteboard, a computer lab and a lecture-hall stage. Cinematic 3D cutaways make the concepts visible: variables as labeled boxes on a shelf, a list as a train, tensors as glowing number cubes.
+- **Set:** an adult evening community-college classroom with a whiteboard, a computer lab and a lecture-hall stage. Cinematic 3D cutaways make the concepts visible: variables as labeled boxes on a shelf, a list as a train, tensors as glowing number cubes.
 - **The hook:** after every class, a mysterious line of Python appears on the whiteboard. Each lesson decodes the new line. All 100 lines assemble **NOVA**, a tiny AI assistant, and the finale reveals who the Ghost Coder is.
 - **Format:** 8-12 minutes each: cold open, the idea, live code, where AI uses this, common mistakes, homework, then the cliffhanger. Each episode is cut into one Short.
 
