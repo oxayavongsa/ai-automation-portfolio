@@ -2,15 +2,15 @@
 
 <img src="https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs" /> <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" /> <img src="https://img.shields.io/badge/Claude-Chief_of_Staff-D97757" /> <img src="https://img.shields.io/badge/ElevenLabs-voice_agents-FFD166" /> <img src="https://img.shields.io/badge/multi--LLM-Claude·Grok·ChatGPT·Muse·Meta_AI-14B8A6" />
 
-Novard HQ turns a team of AI agents into **30 animated 3D characters** in a live office, plus a messenger and five office pets. Each one has a desk, a job, a status light and its own voice. The scene reads live state (tasks, approvals, activity), so when an agent is working, waiting on approval or on break, you can see it.
+Novard HQ turns a team of AI agents into **30 animated 3D characters** in a live office, plus three mascots (Novi, Pip and Spark), a messenger and five office pets. The leads are rebuilt as realistic 3D people with natural faces, real heights and lifelike movement. Each one has a desk, a job, a status light and its own voice. The scene reads live state (tasks, approvals, activity), so when an agent is working, waiting on approval or on break, you can see it.
 
 ## 🎬 Showcase
 
 [![Novard HQ showcase — click to watch](novard-preview.gif)](novard-showcase.mp4)
 
-▶ **[Watch the 51-second showcase (MP4)](novard-showcase.mp4)**: a narrated tour of the office: Elle's team, Vision Command, the new Python Engineers studio, Sarah and the office pets, and the team at work, study and play.
+▶ **[Watch the 95-second showcase (MP4)](novard-showcase.mp4)**: Novi, the mascot, opens with a lip-synced intro and narrates a cinematic tour: close-ups of every department lead, Vision Command, the Flower Studio, Sarah, the pets and the three mascots at work on the floor.
 
-![Novard HQ character sheet](character-sheet.png)
+![Novard HQ character sheet](character-sheet.jpg)
 
 ---
 
@@ -57,7 +57,15 @@ Novard HQ turns a team of AI agents into **30 animated 3D characters** in a live
 | **Spider-Woman** | Growth Lead | TikTok / Instagram / Facebook reposts: titles, descriptions, keywords, pinned comments. Drafts only. | Red-and-white racing suit, goggles on her head, glasses |
 | **War Machine** | General Teammate | Overflow work, with its own computer | Navy-and-gold armour, gold bull emblem, glowing visor |
 
-### The office crew (new)
+### The mascots (new)
+
+| Character | Role | What they do | Look |
+|---|---|---|---|
+| **Novi** | Host & narrator | Greets visitors, narrates the tour video, says a line when you look his way | Dark-blue helmet head, round glasses, white suit |
+| **Spark** | Office mascot | Bounces between desks, waves and cheers the team on | Orange head with a golden ponytail |
+| **Pip** | Office mascot | Chats with passers-by, keeps an eye on the front desk | White cube head, teal accents, gold star |
+
+### The office crew
 
 Everyone below is scaled to real-life size against a 30 in desk and an 80 in door.
 
