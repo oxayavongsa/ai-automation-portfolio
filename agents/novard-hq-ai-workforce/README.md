@@ -2,13 +2,13 @@
 
 <img src="https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs" /> <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" /> <img src="https://img.shields.io/badge/Claude-Chief_of_Staff-D97757" /> <img src="https://img.shields.io/badge/ElevenLabs-voice_agents-FFD166" /> <img src="https://img.shields.io/badge/multi--LLM-Claude·Grok·ChatGPT·Muse·Meta_AI-14B8A6" />
 
-Novard HQ turns a team of AI agents into **19 animated 3D characters** in a live office. Each one has a desk, a job, a status light and its own voice. The scene reads live state (tasks, approvals, activity), so when an agent is working, waiting on approval or on break, you can see it.
+Novard HQ turns a team of AI agents into **30 animated 3D characters** in a live office, plus a messenger and five office pets. Each one has a desk, a job, a status light and its own voice. The scene reads live state (tasks, approvals, activity), so when an agent is working, waiting on approval or on break, you can see it.
 
 ## 🎬 Showcase
 
 [![Novard HQ showcase — click to watch](novard-preview.gif)](novard-showcase.mp4)
 
-▶ **[Watch the 48-second showcase (MP4)](novard-showcase.mp4)**: a tour of the office, fast-forward through Vision Command, close-ups of 13 of the team, and slow-mo on the Brain.
+▶ **[Watch the 51-second showcase (MP4)](novard-showcase.mp4)**: a narrated tour of the office: Elle's team, Vision Command, the new Python Engineers studio, Sarah and the office pets, and the team at work, study and play.
 
 ![Novard HQ character sheet](character-sheet.png)
 
@@ -42,7 +42,7 @@ Novard HQ turns a team of AI agents into **19 animated 3D characters** in a live
 | **Echo** | Front Desk & Calls | AI phone assistant: answers missed calls, logs leads, daily call summary | ElevenLabs | Curly hair, coral blouse, grey pencil skirt |
 | **Nick** | Community Outreach | Finds and joins local community groups so posts reach the right people | Claude | Brown suede jacket, white tee, dark jeans |
 | **Nexi** | Product Lead | Runs the video-translation product: research, updates, releases | Claude | Long ponytail, black leather jacket, teal world-map tee |
-| **Flower Team** | Writers' crew | A sub-agent crew (a lead plus 10 writers) that drafts multi-part video series for the YouTube channel | Claude | Placeholder pod for now: the 11 rigged 3D models are built and move into the office next |
+| **Flower Team** | Writers' crew | Rose leads 10 writers (Lily, Iris, Daisy, Violet, Jasmine, Orchid, Lotus, Poppy, Dahlia, Magnolia) drafting *Code Room 407*, a multi-part Python series for the YouTube channel | Claude | Each writer is a rigged 3D model; they work in their own glass studio at the back, under a **PYTHON ENGINEERS** neon sign |
 | **Meta AI** | Idea Scout | Lives in smart glasses; turns voice notes into inbox ideas | Meta AI | Navy knit sweater, light grey trousers |
 | **Vision** | Executive Producer | Leads the YouTube team (strategy, approvals, final posting) | Grok | Silver hair, sunglasses, navy-white-gold armoured coat with a high collar |
 
@@ -56,6 +56,19 @@ Novard HQ turns a team of AI agents into **19 animated 3D characters** in a live
 | **Black Panther** | Money Lead | Finds and vets affiliates, sponsors and digital products. No sign-ups or spending without approval. | White suit, gold sun emblem and belt |
 | **Spider-Woman** | Growth Lead | TikTok / Instagram / Facebook reposts: titles, descriptions, keywords, pinned comments. Drafts only. | Red-and-white racing suit, goggles on her head, glasses |
 | **War Machine** | General Teammate | Overflow work, with its own computer | Navy-and-gold armour, gold bull emblem, glowing visor |
+
+### The office crew (new)
+
+Everyone below is scaled to real-life size against a 30 in desk and an 80 in door.
+
+| Character | Role | What they do | Look |
+|---|---|---|---|
+| **Sarah** | Office Messenger | Walks notes from desk to desk and delivers messages between agents | Dark bob, cream blouse, black blazer; 5'4" |
+| **Brownie** | Office pet | Follows Sarah, begs for snacks, wags at whoever is talking | Chiweenie (chihuahua × dachshund), brown and tan; 9 in at the shoulder |
+| **Nova** | Office pet | Never leaves Elle's side; sits by her desk while she works | Black-and-grey Morkie; 8 in |
+| **Mister Coco** | Office pet | Stays with Vision and "teaches him how humans think and feel" | Chocolate Labrador; 23 in |
+| **Thumper the Humper** | Office pet | Hops around the floor, snacks on people's shoes, plays | Grey Netherland Dwarf rabbit with short ears; 6 in |
+| **Cosmo** | Office pet | Scaredy cat who still wants attention: rubs against legs, arches his back and lifts his tail when petted, purrs | Black tuxedo cat; 10 in at the shoulder |
 
 ---
 
@@ -73,6 +86,8 @@ Novard HQ turns a team of AI agents into **19 animated 3D characters** in a live
                         Vision (Executive Producer)
      ┌──────────────┬─────────┼───────────┬──────────────┬─────────────┐
  Doctor Strange  Iron Man  Black Widow  Black Panther  Spider-Woman  War Machine
+                              │
+              Rose + 10 writers (Flower Team, Python Engineers studio)
 ```
 
 **Real hand-offs**
@@ -82,6 +97,8 @@ Novard HQ turns a team of AI agents into **19 animated 3D characters** in a live
 - **Facts:** Max checks claims and numbers for Quill, Doctor Strange and Elle.
 - **Housekeeping:** Atlas files anything any agent saves; Elle files decisions into each agent's own notes.
 - **Ideas:** Meta AI drops voice notes → Elle routes them to the right agent.
+- **Code Room 407:** Rose plans each Python episode → the 10 writers draft scenes → Doctor Strange checks the script → Iron Man produces it.
+- **Messages:** Sarah carries notes between desks, with Brownie following her.
 
 **Life in the office (ambient behaviour)**
 When an agent isn't on a live task, the scene runs small social moments, so the office never looks frozen:
@@ -96,6 +113,8 @@ When an agent isn't on a live task, the scene runs small social moments, so the 
 | ⚔️ Debate | Lounge | "Email or Instagram for leads?" — each side argues, then "Okay, fair point" |
 | 💃 Fun zone | Dance floor | Short dance break with speech bubbles |
 | 🛡️ Huddle | Vision Command | The Avengers gather around Vision |
+| 🌸 Writers' room | Python Engineers studio | Rose and the writers trade lines about the next episode |
+| 🐾 Pets | Whole office | Thumper chews shoes, Cosmo runs from walkers then asks to be petted, Nova follows Elle, Coco sits with Vision |
 
 Agents walk real routes (doors, glass walls), sit at their own desks, and turn to face whoever they're talking to.
 
