@@ -23,10 +23,6 @@
 
 ![Flower Team](flower-team-lineup.jpg)
 
-**Built in 3D:** each design became a textured, rigged and animated model (idle · walk · talk · wave · sit), plus a high-detail print-ready version.
-
-![Flower Team in 3D](flower-team-3d.jpg)
-
 | Agent | Role |
 |---|---|
 | **Elle** ⭐ | Orchestrator: writes the bible, assigns series, runs paid video production, delivers |
@@ -34,7 +30,7 @@
 | **Lily · Iris · Daisy · Violet · Jasmine** | Writers: Basics · Control Flow · Data Structures · Functions · OOP |
 | **Orchid · Lotus · Poppy · Dahlia · Magnolia** | Writers: Errors & Files · Modules · Standard Library · Advanced · AI Stack |
 
-The characters were designed as image sheets, then built as rigged, animated 3D models (Meshy image-to-3D, then a rig, then idle, walk, talk, wave and sit clips) so they can live in the [Novard HQ](../novard-hq-ai-workforce/) 3D office.
+The characters were designed as image sheets, then built as rigged, animated 3D models (Meshy image-to-3D, then a rig, then idle, walk, talk, wave and sit clips, plus a high-detail print-ready version) so they can live in the [Novard HQ](../novard-hq-ai-workforce/) 3D office.
 
 ---
 
