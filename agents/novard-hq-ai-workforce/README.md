@@ -8,7 +8,7 @@ Novard HQ turns a team of AI agents into **30 animated 3D characters** in a live
 
 [![Novard HQ showcase — click to watch](novard-preview.gif)](novard-showcase.mp4)
 
-▶ **[Watch the 81-second showcase (MP4)](novard-showcase.mp4)**: Novi, the mascot, opens with a lip-synced intro and narrates a cinematic tour: close-ups of every department lead, Vision Command, the Flower Studio, Sarah, the pets and the three mascots at work on the floor.
+▶ **[Watch the 96-second showcase (1080p MP4)](novard-showcase.mp4)**: Novi, the mascot, opens with a lip-synced intro and introduces the team one by one: Elle and the department leads, the builders, the YouTube crew (Vision, Scout, Scribe, Forge, Midas, Amp and Botty), Rose and Sarah, the pets and the three mascots.
 
 ![Novard HQ character sheet](character-sheet.jpg)
 
