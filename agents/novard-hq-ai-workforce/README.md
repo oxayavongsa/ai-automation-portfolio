@@ -8,7 +8,7 @@ Novard HQ turns a team of AI agents into **30 animated 3D characters** in a live
 
 [![Novard HQ showcase — click to watch](novard-preview.gif)](novard-showcase.mp4)
 
-▶ **[Watch the 95-second showcase (MP4)](novard-showcase.mp4)**: Novi, the mascot, opens with a lip-synced intro and narrates a cinematic tour: close-ups of every department lead, Vision Command, the Flower Studio, Sarah, the pets and the three mascots at work on the floor.
+▶ **[Watch the 81-second showcase (MP4)](novard-showcase.mp4)**: Novi, the mascot, opens with a lip-synced intro and narrates a cinematic tour: close-ups of every department lead, Vision Command, the Flower Studio, Sarah, the pets and the three mascots at work on the floor.
 
 ![Novard HQ character sheet](character-sheet.jpg)
 
@@ -42,20 +42,20 @@ Novard HQ turns a team of AI agents into **30 animated 3D characters** in a live
 | **Echo** | Front Desk & Calls | AI phone assistant: answers missed calls, logs leads, daily call summary | ElevenLabs | Curly hair, coral blouse, grey pencil skirt |
 | **Nick** | Community Outreach | Finds and joins local community groups so posts reach the right people | Claude | Brown suede jacket, white tee, dark jeans |
 | **Nexi** | Product Lead | Runs the video-translation product: research, updates, releases | Claude | Long ponytail, black leather jacket, teal world-map tee |
-| **Flower Team** | Writers' crew | Rose leads 10 writers (Lily, Iris, Daisy, Violet, Jasmine, Orchid, Lotus, Poppy, Dahlia, Magnolia) drafting *Code Room 407*, a multi-part Python series for the YouTube channel | Claude | Each writer is a rigged 3D model; they work in their own glass studio at the back, under a **PYTHON ENGINEERS** neon sign |
+| **Flower Team** | Writers' crew | Rose leads 10 writers (Lily, Iris, Daisy, Violet, Jasmine, Orchid, Lotus, Poppy, Dahlia, Magnolia) drafting *Novi's Python for AI*, a multi-part Python series for the YouTube channel | Claude | Each writer is a rigged 3D model; they work in their own glass studio at the back, under a **PYTHON ENGINEERS** neon sign |
 | **Meta AI** | Idea Scout | Lives in smart glasses; turns voice notes into inbox ideas | Meta AI | Navy knit sweater, light grey trousers |
 | **Vision** | Executive Producer | Leads the YouTube team (strategy, approvals, final posting) | Grok | Silver hair, sunglasses, navy-white-gold armoured coat with a high collar |
 
-### Vision's Avengers (YouTube team, "Vision Command" room)
+### Vision Crew (YouTube team, "Vision Command" room)
 
 | Character | Title | What they do | Look |
 |---|---|---|---|
-| **Doctor Strange** | Writer & Fact-checker | Long-form and Shorts scripts with scored hooks, on-screen tags, CTAs and titles. Checks every number. | Emerald tunic, gold shoulder armour, orange sash |
-| **Iron Man** | Production Lead | Turns scripts into renders, edits and thumbnails with the mascot rig. Runs QC; never publishes. | Dark grey tactical armour, orange accents |
-| **Black Widow** | Data Analyst | Every Monday: channel and competitor data → 5–8 ranked topic briefs | White-and-teal suit, high ponytail, tinted visor |
-| **Black Panther** | Money Lead | Finds and vets affiliates, sponsors and digital products. No sign-ups or spending without approval. | White suit, gold sun emblem and belt |
-| **Spider-Woman** | Growth Lead | TikTok / Instagram / Facebook reposts: titles, descriptions, keywords, pinned comments. Drafts only. | Red-and-white racing suit, goggles on her head, glasses |
-| **War Machine** | General Teammate | Overflow work, with its own computer | Navy-and-gold armour, gold bull emblem, glowing visor |
+| **Scribe** | Writer & Fact-checker | Long-form and Shorts scripts with scored hooks, on-screen tags, CTAs and titles. Checks every number. | Emerald tunic, gold shoulder armour, orange sash |
+| **Forge** | Production Lead | Turns scripts into renders, edits and thumbnails with the mascot rig. Runs QC; never publishes. | Dark grey tactical armour, orange accents |
+| **Scout** | Data Analyst | Every Monday: channel and competitor data → 5–8 ranked topic briefs | White-and-teal suit, high ponytail, tinted visor |
+| **Midas** | Money Lead | Finds and vets affiliates, sponsors and digital products. No sign-ups or spending without approval. | White suit, gold sun emblem and belt |
+| **Amp** | Growth Lead | TikTok / Instagram / Facebook reposts: titles, descriptions, keywords, pinned comments. Drafts only. | Red-and-white racing suit, goggles on her head, glasses |
+| **Botty** | General Teammate | Overflow work, with its own computer | Navy-and-gold armour, gold bull emblem, glowing visor |
 
 ### The mascots (new)
 
@@ -93,19 +93,19 @@ Everyone below is scaled to real-life size against a 30 in desk and an 80 in doo
                               │
                         Vision (Executive Producer)
      ┌──────────────┬─────────┼───────────┬──────────────┬─────────────┐
- Doctor Strange  Iron Man  Black Widow  Black Panther  Spider-Woman  War Machine
+    Scribe          Forge   Scout       Midas           Amp           Botty
                               │
               Rose + 10 writers (Flower Team, Python Engineers studio)
 ```
 
 **Real hand-offs**
-- **Content loop:** Black Widow picks topics → Doctor Strange writes → Iron Man renders → Vision approves → Spider-Woman drafts reposts → Pixel reports how it did.
+- **Content loop:** Scout picks topics → Scribe writes → Forge renders → Vision approves → Amp drafts reposts → Pixel reports how it did.
 - **Business content:** Quill writes → Mira schedules and posts → Pixel tracks → Nick shares in community groups.
 - **Leads:** Echo catches a missed call → logs the lead → Elle puts it in front of the owner.
-- **Facts:** Max checks claims and numbers for Quill, Doctor Strange and Elle.
+- **Facts:** Max checks claims and numbers for Quill, Scribe and Elle.
 - **Housekeeping:** Atlas files anything any agent saves; Elle files decisions into each agent's own notes.
 - **Ideas:** Meta AI drops voice notes → Elle routes them to the right agent.
-- **Code Room 407:** Rose plans each Python episode → the 10 writers draft scenes → Doctor Strange checks the script → Iron Man produces it.
+- **Novi's Python for AI:** Rose plans each Python episode → the 10 writers draft scenes → Scribe checks the script → Forge produces it.
 - **Messages:** Sarah carries notes between desks, with Brownie following her.
 
 **Life in the office (ambient behaviour)**
@@ -116,11 +116,11 @@ When an agent isn't on a live task, the scene runs small social moments, so the 
 | ☕ Coffee break | Coffee bar | Two or three agents step away together |
 | 📺 Novard TV | Lounge screen | Agents watch the live activity feed |
 | 🎓 Training | Whiteboard | "Max is training Atlas & Mira: how to fact-check a number" |
-| 💡 Idea lab | Whiteboard | "Pixel, Max & Black Widow — turn FAQs into Reels" |
+| 💡 Idea lab | Whiteboard | "Pixel, Max & Scout — turn FAQs into Reels" |
 | 🎬 Watch mode | Whole office | A built-in cinematic camera tours the office, the Brain and the City on its own |
 | ⚔️ Debate | Lounge | "Email or Instagram for leads?" — each side argues, then "Okay, fair point" |
 | 💃 Fun zone | Dance floor | Short dance break with speech bubbles |
-| 🛡️ Huddle | Vision Command | The Avengers gather around Vision |
+| 🛡️ Huddle | Vision Command | The crew gathers around Vision |
 | 🌸 Writers' room | Python Engineers studio | Rose and the writers trade lines about the next episode |
 | 🐾 Pets | Whole office | Thumper chews shoes, Cosmo runs from walkers then asks to be petted, Nova follows Elle, Coco sits with Vision |
 
