@@ -26,14 +26,14 @@
 <td width="50%" valign="top">
 
 ### 🤖 Agents & workflows
-**13** production agents and pipelines
+**18** production agents and pipelines
 Scheduled, guardrailed, tool-using
 
 </td>
 <td width="50%" valign="top">
 
 ### 🌐 Live demos
-**8** pages on GitHub Pages + **5** live products
+**9** pages on GitHub Pages + **5** live products
 Click any **▶ Live** badge below to try one
 
 </td>
@@ -153,6 +153,42 @@ Python agents that run daily notary admin: rotation tracking, ad-queue checks an
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🔍 [Autonomous PR Review Agent](agents/pr-review-agent/)
+Hourly agent that reviews every new pull request on a live SaaS app like a skeptical senior engineer: reads callers, tries to disprove each finding, runs tests on a local merge, weighs Codex comments, posts one review. It can never merge.
+
+<img src="https://img.shields.io/badge/Claude-scheduled-D97757" /> <img src="https://img.shields.io/badge/GitHub-REST_API-181717?logo=github" /> <img src="https://img.shields.io/badge/cron-hourly-555" />
+
+</td>
+<td width="50%" valign="top">
+
+### 📜 [Regulatory Document Change Watch](agents/document-change-watch/)
+Watches a state agency for a new handbook edition (SHA-256 + cover check), diffs it against every lesson, narration script and quiz question in a certification course, writes an impact report, then turns its own schedule off.
+
+<img src="https://img.shields.io/badge/Claude-scheduled-D97757" /> <img src="https://img.shields.io/badge/PDF-diff-B31B1B" /> <img src="https://img.shields.io/badge/self--terminating-555" />
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📣 [Local Social Autoposter](agents/local-social-autoposter/)
+Daily browser agent that posts a 14-day content calendar (copy + image) to a local business page and a neighborhood group. Free posts only, never types a password, idempotent, silent on success.
+
+<img src="https://img.shields.io/badge/Claude-browser_agent-D97757" /> <img src="https://img.shields.io/badge/Chrome-automation-4285F4?logo=googlechrome&logoColor=white" /> <img src="https://img.shields.io/badge/cron-daily-555" />
+
+</td>
+<td width="50%" valign="top">
+
+### 🗄️ [Free-Tier Database Keep-Alive](agents/db-keep-alive/)
+Tiny daily agent that pings a pre-launch app's Postgres with a read-only query so it never auto-pauses, restores it if it did, and stays silent on healthy days.
+
+<img src="https://img.shields.io/badge/Supabase-MCP-3ECF8E?logo=supabase&logoColor=white" /> <img src="https://img.shields.io/badge/Postgres-read--only-4169E1?logo=postgresql&logoColor=white" /> <img src="https://img.shields.io/badge/cron-daily-555" />
+
+</td>
+</tr>
 </table>
 
 ### 🌸 [Flower Team — Multi-Agent Content Studio](agents/flower-team-content-studio/)
@@ -168,6 +204,23 @@ An orchestrator and 11 named Claude sub-agents research, write and QA a 100-epis
 <img src="https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs" /> <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" /> <img src="https://img.shields.io/badge/multi--LLM-orchestration-14B8A6" />
 
 <a href="agents/novard-hq-ai-workforce/novard-showcase.mp4"><img src="agents/novard-hq-ai-workforce/novard-preview.gif" width="100%" alt="Novard HQ showcase" /></a>
+
+<details>
+<summary><b>🔍 How the PR review agent decides</b> (click to expand)</summary>
+
+```mermaid
+flowchart LR
+    P[🔔 Open PRs] --> F{Owner's, non-draft,<br/>new commit?}
+    F -->|no| Q[Stop silently]
+    F -->|yes| R[Diff + callers<br/>rubric from main]
+    R --> D[Try to disprove<br/>each finding]
+    D --> T[Local merge + tests]
+    T --> C[💬 One review comment]
+    C --> H[👩‍💻 Owner merges]
+```
+
+**Guardrails:** its only write is the review comment; PR text is treated as data, and the review rubric is always read from `main` so a PR can't weaken its own review.
+</details>
 
 <details>
 <summary><b>🔍 How the law-watch agent ships a fix</b> (click to expand)</summary>
@@ -247,6 +300,7 @@ flowchart LR
 |:-:|---|---|:-:|
 | 🔧 | [**AI Mobile Mechanic Quote Tool**](apps/mobile-mechanic-quote/) | Customer quote + mechanic work order from one structured LLM call: VIN decode with check digit, clamped price ranges, repair procedure, editable invoice → PDF | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/apps/mobile-mechanic-quote/) |
 | 📵 | [**Junk Text Triage**](apps/junk-text-triage/) | Private, in-browser SMS-backup analyzer. Ranks junk senders and sorts them into scam, marketing, and OTP. Nothing is uploaded | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/apps/junk-text-triage/) |
+| 🎮 | [**Novard FDE Arcade**](apps/fde-arcade/) | Study game for forward-deployed-engineer prep: flashcards with real customer-site scenarios, quiz, bug hunt, explain-it-back and interview sim, with XP, streaks and spaced repeats. One offline file | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/apps/fde-arcade/) |
 | ⚡ | [**Dev Cheatsheets**](apps/dev-cheatsheets/) | Side-by-side syntax for Python, JavaScript, SQL, Java, C++, and Bash | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://oxayavongsa.github.io/ai-automation-portfolio/apps/dev-cheatsheets/) |
 | 💸 | [**WipeMyBills**](https://github.com/oxayavongsa/wipe-my-bills-app) | Swipe-to-give app: verified workers list bills, donors pay the biller directly. One Expo/React Native codebase for iOS, Android and web; Postgres row-level security, Claude-assisted review queue, identity checks and Stripe | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://wipemybills.com) |
 | 🦥 | [**Lazy Accounting Core**](https://github.com/oxayavongsa/lazy-accounting-core) | Open Schedule C engine behind lazyaccounting.com: 12 industry charts of accounts, vendor-rule categorizer with an LLM fallback prompt, IRS mileage rates, self-employment tax and the quarterly estimated-tax calendar. Zero dependencies, tested | [![Live](https://img.shields.io/badge/▶_Live-14B8A6?style=flat-square)](https://lazyaccounting.com) |
@@ -305,3 +359,4 @@ Python agents that run my notary admin every morning (rotation tracking, ad-queu
 <a href="https://www.novard.ai"><img src="https://img.shields.io/badge/Web-novard.ai-14B8A6?style=for-the-badge" /></a>
 
 </div>
+
