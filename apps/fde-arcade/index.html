@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novard FDE Arcade</title>
+<meta name="claude:search" content="A study game for learning forward deployed engineering skills, including AI platform skills and interview practice, over a 58-week plan. Play flashcards, multiple-choice quizzes, a bug-hunt code game and explain-it-back drills while earning XP and keeping a streak. Colorful arcade-style page with a robot coach and this week's mission.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4e6,#1d1029);--panel:light-dark(#ffffff,#2c1a3d);--ink:light-dark(#2a1638,#fbeefe);--mute:light-dark(#6b5577,#c9b3d6);--hot:#ff5e3a;--sun:#ffc43d;--mint:#1fbf8f;--plum:#5b2a86;--line:light-dark(#ecd9c6,#42295a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+select{font:16px Rubik,sans-serif;min-height:44px;border-radius:12px;padding:8px 12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--plum);color:#fff;padding:22px 0 26px}
+.top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.top h1{font-size:clamp(32px,6vw,50px);color:var(--sun)}
+.top p{margin:6px 0 0;color:#f1dcff;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 12px;font-weight:700}
+.stat b{color:var(--sun)}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:9px;margin-top:10px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.bot{width:96px;height:96px}
+@media(max-width:560px){.bot{width:64px;height:64px}}
+</style>
+<header class="top"><div class="wrap">
+<svg class="bot" viewBox="0 0 100 100" aria-label="Robot coach"><rect x="44" y="4" width="12" height="14" rx="3" fill="#ffc43d"/><circle cx="50" cy="6" r="6" fill="#ff5e3a"/><rect x="14" y="18" width="72" height="60" rx="18" fill="#fbeefe"/><rect x="22" y="30" width="56" height="30" rx="12" fill="#2a1638"/><circle id="eyeL" cx="38" cy="45" r="7" fill="#1fbf8f"/><circle id="eyeR" cx="62" cy="45" r="7" fill="#1fbf8f"/><path id="mouth" d="M38 68 Q50 76 62 68" stroke="#5b2a86" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="6" y="40" width="10" height="22" rx="5" fill="#ffc43d"/><rect x="84" y="40" width="10" height="22" rx="5" fill="#ffc43d"/><rect x="30" y="80" width="40" height="14" rx="6" fill="#ff5e3a"/></svg>
+<div><h1>Novard FDE Arcade</h1><p id="coach">Hi! Small bites, lots of repeats. Play a round, then build.</p>
+<div class="stats"><span class="stat">Level <b id="lvl">1</b></span><span class="stat">XP <b id="xp">0</b></span><span class="stat">Streak <b id="streak">0</b> days</span><span class="stat">Mastered <b id="mast">0</b></span></div>
+<div class="bar"><i id="lvlbar"></i></div></div></div></header>
+<style>
+.mission{background:var(--sun);color:#2a1638;padding:16px 0}
+.mission .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.mission h2{font-size:20px}
+.mission span{font-weight:500}
+</style>
+<section class="mission" aria-label="This week"><div class="wrap"><h2 id="mWeek">This week</h2><span id="mTopic"></span><span id="mBuild"></span><span id="mAcad"></span></div></section>
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 6px;align-items:center}
+.tabs button{background:var(--panel);color:var(--ink);border:2px solid var(--line);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.tabs label{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--mute);font-size:15px}
+.stage{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin:10px 0 28px;min-height:380px}
+.card{perspective:1200px;max-width:640px;margin:0 auto}
+.flip{position:relative;min-height:260px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.front{background:var(--plum);color:#fff;text-align:center}
+.front h2{font-size:clamp(26px,5vw,38px);color:var(--sun)}
+.back{background:var(--bg);border:3px solid var(--hot);transform:rotateY(180deg)}
+.back .an{color:var(--mute);border-top:2px dashed var(--line);padding-top:10px}
+.tag{font-size:14px;color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.go{background:var(--mint);color:#062b20;font-weight:700}
+.again{background:var(--hot);color:#fff;font-weight:700}
+.plain{background:var(--line);color:var(--ink)}
+.opts{display:grid;gap:10px;max-width:640px;margin:16px auto 0}
+.opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left}
+.opts button.ok{background:var(--mint);color:#062b20;border-color:var(--mint)}
+.opts button.no{background:var(--hot);color:#fff;border-color:var(--hot)}
+.q{max-width:640px;margin:0 auto;font-size:19px;font-weight:500}
+.fb{max-width:640px;margin:14px auto 0;min-height:1.5em;font-weight:500}
+pre.code{max-width:680px;margin:14px auto 0;padding:0;background:#1d1029;border-radius:14px;overflow:hidden}
+pre.code button{display:block;width:100%;text-align:left;background:none;color:#fbeefe;font:15px/1.5 'JetBrains Mono',monospace;border-radius:0;min-height:40px;padding:8px 16px;white-space:pre-wrap}
+pre.code button:hover{background:#3a2352}
+pre.code button.ok{background:#1fbf8f;color:#062b20}pre.code button.no{background:#ff5e3a}
+textarea{width:100%;max-width:640px;display:block;margin:14px auto 0;min-height:130px;font:16px Rubik,sans-serif;border-radius:14px;border:2px solid var(--line);padding:12px;background:var(--bg);color:var(--ink)}
+.model{max-width:640px;margin:14px auto 0;background:var(--bg);border-left:5px solid var(--mint);padding:12px 16px;border-radius:10px}
+.prog{text-align:center;color:var(--mute);font-size:15px;margin-bottom:10px}
+.how{max-width:640px;margin:0 auto 22px;color:var(--mute);font-size:15px}
+footer{padding:0 0 30px;color:var(--mute);font-size:14px}
+</style>
+<main class="wrap">
+<nav class="tabs" aria-label="Game modes">
+<button data-m="cards" aria-pressed="true">Flashcards</button><button data-m="quiz" aria-pressed="false">Quiz</button><button data-m="bug" aria-pressed="false">Bug Hunt</button><button data-m="explain" aria-pressed="false">Explain-it-back</button><button data-m="interview" aria-pressed="false">Interview Sim</button>
+<label for="deck">Deck <select id="deck"></select></label>
+</nav>
+<section class="stage" id="stage" aria-live="polite"></section>
+</main>
+<footer class="wrap">Progress is saved in this browser only. Your week counts from the day you first open the Arcade. Novard FDE Academy is an independent course, not affiliated with or endorsed by any AI company; product names belong to their owners. Say each card out loud before you flip it: saying it beats re-reading.</footer>
+<script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const KEY='novard-fde-arcade-v1';
+let S={xp:0,box:{},days:[],mode:'cards',deck:'1 Python'};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const CHEERS=['Nice one!','You got it!','Brain gains!','Beast mode: ON.','That one stuck.','Keep stacking wins.'];
+const NUDGE=['Almost. Read the back once more, then say it out loud.','No stress. Repeats are how it sticks.','Good miss. Now you will remember it.'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function coach(t,happy){$('coach').textContent=t;$('mouth').setAttribute('d',happy===false?'M38 72 Q50 64 62 72':'M38 68 Q50 76 62 68')}
+function addXP(n){S.xp+=n;const t=today();if(!S.days.includes(t))S.days.push(t);save();stats()}
+function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function stats(){const lvl=Math.floor(S.xp/100)+1;$('lvl').textContent=lvl;$('xp').textContent=S.xp;$('lvlbar').style.width=(S.xp%100)+'%';$('streak').textContent=streak();$('mast').textContent=Object.values(S.box).filter(v=>v>=3).length}
+function mission(){if(!S.start){S.start=today();save()}var d=Math.floor((new Date(today())-new Date(S.start))/864e5);var wk=Math.min(WEEKS.length,Math.max(1,Math.floor(d/7)+1));var w=WEEKS[wk-1];$('mWeek').textContent='Week '+w[0]+' mission';$('mTopic').textContent=w[3]+' ('+w[2].replace(/^\d+ /,'')+')';$('mBuild').textContent='Build: '+w[4];var A={"1": "Claude Code 101 + Claude 101 quiz", "2": "AI Fluency: Framework and foundations", "3": "AI capabilities and limitations", "4": "AI Fluency for builders", "7": "Claude Code in action", "14": "Claude Platform 101 + Building with the Claude API pt 1", "15": "Building with the Claude API pt 2 (prompt engineering)", "16": "Building with the Claude API pt 3 (features)", "17": "Building with the Claude API pt 4 + Tool use with the Messages API", "18": "Building with the Claude API pt 5 (agents and workflows)", "19": "Building with the Claude API pt 6 (RAG, first half)", "20": "Building with the Claude API pt 6 (finish)", "21": "Intro to MCP + API pt 7 + Intro to agent skills", "22": "Introduction to subagents", "23": "Building with the Claude API pt 8 + final assessment", "25": "Deploying Claude Enterprise with confidence", "28": "The AI-native SDLC playbook", "33": "Claude with Amazon Bedrock (AWS lessons)", "37": "Introduction to evals", "41": "MCP: Advanced topics", "45": "Building effective human-agent teams", "57": "Retake every course quiz (90%+)", "58": "Certification exams (if you have access)"}[w[0]];$('mAcad').textContent=A?'Free course: '+A:'';var ph=w[2];if(DECKS[ph]&&!S.pickedDeck)S.deck=ph}
+const deckSel=$('deck');deckSel.innerHTML=['All decks',...Object.keys(DECKS)].map(k=>'<option>'+esc(k)+'</option>').join('');
+function cards(){return S.deck==='All decks'?Object.entries(DECKS).flatMap(([k,v])=>v.map(c=>[k,...c])):(DECKS[S.deck]||[]).map(c=>[S.deck,...c])}
+const id=c=>c[0]+'|'+c[1];
+/* Flashcards: Leitner boxes, lowest box first */
+let fc=null;
+function nextCard(){const cs=cards();const minBox=Math.min(...cs.map(c=>S.box[id(c)]||0));const pool=cs.filter(c=>(S.box[id(c)]||0)===minBox);fc=pick(pool);return fc}
+function showCards(){const c=nextCard();const cs=cards();const done=cs.filter(x=>(S.box[id(x)]||0)>=3).length;
+$('stage').innerHTML='<p class="how">Look at the word. Say what it means out loud. Then tap the card to flip it.</p><div class="prog">'+done+' of '+cs.length+' mastered in this deck</div><div class="card"><div class="flip" id="flip" role="button" tabindex="0" aria-label="Flip card"><div class="face front"><span class="tag">'+esc(c[0])+'</span><h2>'+esc(c[1])+'</h2><span class="tag">tap to flip</span></div><div class="face back"><strong>'+esc(c[2])+'</strong><div class="an">On the job: '+esc(c[3])+'</div></div></div></div><div class="row"><button class="again" id="again">Again</button><button class="go" id="gotit">Got it</button></div>';
+const f=$('flip');const flip=()=>f.classList.toggle('on');f.onclick=flip;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+$('gotit').onclick=()=>{S.box[id(c)]=(S.box[id(c)]||0)+1;addXP(5);coach(pick(CHEERS));showCards()};
+$('again').onclick=()=>{S.box[id(c)]=0;save();coach(pick(NUDGE),false);showCards()}}
+/* Quiz */
+let qz=null;
+function showQuiz(){const cs=cards();if(!qz||qz.i>=qz.list.length){qz={list:[...cs].sort(()=>Math.random()-.5).slice(0,10),i:0,right:0}}
+const c=qz.list[qz.i];const all=Object.values(DECKS).flat().map(x=>x[0]);const wrong=[...new Set(cards().map(x=>x[1]).concat(all))].filter(t=>t!==c[1]).sort(()=>Math.random()-.5).slice(0,3);
+const opts=[c[1],...wrong].sort(()=>Math.random()-.5);
+$('stage').innerHTML='<div class="prog">Question '+(qz.i+1)+' of '+qz.list.length+' · '+qz.right+' right</div><p class="q">Which term means: "'+esc(c[2])+'"</p><div class="opts">'+opts.map(o=>'<button>'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div><div class="row" id="nx"></div>';
+$('stage').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const ok=b.textContent===c[1];$('stage').querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.textContent===c[1])x.classList.add('ok')});if(!ok)b.classList.add('no');
+if(ok){qz.right++;addXP(10);coach(pick(CHEERS))}else{S.box[id(c)]=0;save();coach(pick(NUDGE),false)}
+$('fb').textContent=(ok?'Correct! ':'It was '+c[1]+'. ')+'On the job: '+c[3];
+qz.i++;$('nx').innerHTML=qz.i<qz.list.length?'<button class="go" id="n">Next</button>':'<button class="go" id="n">Play again</button>';
+if(qz.i>=qz.list.length){const p=Math.round(qz.right/qz.list.length*100);$('fb').textContent+=' · Final: '+p+'%'+(p>=90?' Boss-level!':p>=80?' Solid.':' Review the flashcards, then retry.');if(p>=90)addXP(30)}
+$('n').onclick=showQuiz})}
+/* Bug hunt */
+let bi=0;
+function showBug(){const list=S.deck==='All decks'?BUGS:BUGS.filter(b=>b.d===S.deck);const L=list.length?list:BUGS;const g=L[bi%L.length];
+$('stage').innerHTML='<p class="how">You are good at finding errors. Tap the line with the bug.</p><div class="prog">Bug '+((bi%L.length)+1)+' of '+L.length+(list.length?'':' (none in this deck yet, showing all)')+'</div><p class="q">Problem: '+esc(g.t)+'</p><pre class="code">'+g.l.map((x,i)=>'<button data-i="'+i+'">'+esc(x)+'</button>').join('')+'</pre><div class="fb" id="fb"></div><div class="row" id="nx"></div>';
+$('stage').querySelectorAll('pre button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===g.b;$('stage').querySelectorAll('pre button').forEach(x=>{x.disabled=true;if(+x.dataset.i===g.b)x.classList.add('ok')});if(!ok)b.classList.add('no');
+if(ok){addXP(15);coach('Bug squashed!')}else coach('Close. The green line is the culprit.',false);
+$('fb').textContent=g.w;$('nx').innerHTML='<button class="go" id="n">Next bug</button>';$('n').onclick=()=>{bi++;showBug()}})}
+/* Explain it back */
+let ei=0;
+function showExplain(){const e=EXPLAIN[ei%EXPLAIN.length];
+$('stage').innerHTML='<p class="how">Type (or say out loud) your answer in your own words first. Then reveal and compare. Teaching it is the fastest way to learn it.</p><div class="prog">Prompt '+((ei%EXPLAIN.length)+1)+' of '+EXPLAIN.length+'</div><p class="q">'+esc(e[0])+'</p><textarea id="ans" placeholder="Your answer, plain words"></textarea><div class="row"><button class="go" id="rev">Reveal model answer</button></div><div id="out"></div>';
+$('rev').onclick=()=>{$('out').innerHTML='<div class="model">'+esc(e[1])+'</div><p class="q" style="margin-top:14px">How did you do?</p><div class="row"><button class="go" data-x="15">Nailed it</button><button class="plain" data-x="8">Partly</button><button class="again" data-x="3">Missed it</button></div>';
+$('out').querySelectorAll('button').forEach(b=>b.onclick=()=>{addXP(+b.dataset.x);coach(+b.dataset.x>10?'Teacher energy!':'Good. Say it once more tomorrow.',+b.dataset.x>3);ei++;showExplain()})}}
+/* Interview Sim (reported by candidates; varies by team) */
+const IV=[{"n": "Recruiter screen", "f": "20-30 min call", "s": "Motivation, communication, level fit", "q": ["Why forward deployed engineering, and why now?", "Walk me through your most relevant customer-facing project.", "Which AI tools do you use every week, and what limits have you hit?"], "t": "Have a 2-minute story: the field you came from, the problem you saw, the capstone you built, one number it improved."}, {"n": "Coding screen", "f": "Timed problems, usually Python", "s": "Correct, readable code under time pressure", "q": ["Practice: two LeetCode Easy problems back to back in 60 minutes, no AI.", "Parse a CSV of records and return the rows that break a rule."], "t": "Talk while you code, test edge cases out loud, and get a working version before you optimize."}, {"n": "Staged coding", "f": "One problem that grows each stage", "s": "Code that adapts cleanly", "q": ["Build an LRU cache. Stage 2: add expiry. Stage 3: add a size limit.", "Read a folder of files and remove duplicates."], "t": "Start simple, keep functions small, and refactor before each new stage instead of patching."}, {"n": "AI systems round", "f": "Agents, tools, RAG, evals", "s": "Design judgment for LLM apps", "q": ["How would you make a long-running agent reliable if calls time out?", "How do you handle a document bigger than the context window?", "How do you know your agent got better after a prompt change?"], "t": "Name the loop, the stop rules, retries and fallbacks; chunk + retrieve big documents; prove changes with an eval set."}, {"n": "Project deep dive", "f": "One past project, end to end", "s": "Your decisions and judgment", "q": ["Why did you use an LLM for this problem?", "What broke, and how did you find out?", "What would you change if you started over?"], "t": "Use your capstone. Show you know when an LLM is NOT the answer: plain code for exact rules, the model for reading and explaining."}, {"n": "Customer role-play", "f": "Interviewer plays an executive or skeptic", "s": "Discovery before design", "q": ["A bank wants an AI agent for exception review. Where do you start?", "The customer's IT team says no data can leave their cloud. What now?"], "t": "Ask discovery questions first: users, data, success metric, risk. Then propose a small pilot with an eval and a human in the loop."}, {"n": "Values / behavioral", "f": "Often weighted like a technical round", "s": "Honesty, ownership, conflict", "q": ["Tell me about a time you disagreed with a decision.", "Tell me about a mistake you made with a customer and what you did."], "t": "Use STAR. Be honest about what went wrong, what you owned, and what changed because of you."}];
+let ivs=0;
+function showInterview(){const g=IV[ivs];const q=pick(g.q);
+$('stage').innerHTML='<p class="how">Common FDE interview stages. Every company runs its own loop: confirm the format with your recruiter, and use no AI in live rounds unless they say you may.</p><div class="row" style="justify-content:flex-start;margin:0 0 14px">'+IV.map((x,i)=>'<button class="'+(i===ivs?'again':'plain')+'" data-s="'+i+'">'+i+'. '+esc(x.n)+'</button>').join('')+'</div><p class="q">Stage '+ivs+': '+esc(g.n)+'</p><p class="how" style="margin-bottom:6px"><strong>Format:</strong> '+esc(g.f)+'<br><strong>They score:</strong> '+esc(g.s)+'</p><p class="q">Question: "'+esc(q)+'"</p><textarea id="ans" placeholder="Answer out loud first, then type the key points"></textarea><div class="row"><button class="go" id="rev">Show what a strong answer does</button><button class="plain" id="nq">Another question</button></div><div id="out"></div>';
+$('stage').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ivs=+b.dataset.s;showInterview()});
+$('nq').onclick=showInterview;
+$('rev').onclick=()=>{$('out').innerHTML='<div class="model">'+esc(g.t)+'</div><p class="q" style="margin-top:14px">How did you do?</p><div class="row"><button class="go" data-x="20">Interview-ready</button><button class="plain" data-x="10">Getting there</button><button class="again" data-x="4">Not yet</button></div>';
+$('out').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{addXP(+b.dataset.x);coach(+b.dataset.x>10?'Hired energy!':'Reps make it smooth. Try it again tomorrow.',+b.dataset.x>4);showInterview()})}}
+const MODES={cards:showCards,quiz:()=>{qz=null;showQuiz()},bug:showBug,explain:showExplain,interview:showInterview};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));MODES[S.mode]()});
+deckSel.onchange=()=>{S.deck=deckSel.value;S.pickedDeck=true;save();MODES[S.mode]()};
+mission();deckSel.value=S.deck;stats();
+document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===S.mode));
+MODES[S.mode]();
+</script></body></html>
